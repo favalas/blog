@@ -35,7 +35,7 @@
         
             // 4. Pick a random paragraph and return its text
             const randomIndex = Math.floor(Math.random() * paragraphs.length);
-            return paragraphs[randomIndex].textContent.trim();
+            return paragraphs[randomIndex];
         
           } catch (error) {
             console.error('Failed to fetch or parse HTML:', error);
@@ -45,7 +45,9 @@
         
         // Usage example:
         getRandomParagraph('/quotes.html').then(paragraph => {
-          console.log('Random Paragraph:', paragraph);
+          console.log('Random Paragraph:', paragraph.textContent.trim());
+
+          element.innerHTML = paragraph;
         });
 
     </script>
