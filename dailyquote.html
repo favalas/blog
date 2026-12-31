@@ -9,7 +9,46 @@
     <title>Daily Quote</title>
     
     <link href="style/main.css" rel="stylesheet">
-    <script type="text/javascript" src="js/main.js"></script>
+
+    <script>
+        async function getRandomParagraph(url) {
+          try {
+            // 1. Fetch the HTML page
+            const response = await fetch(url);
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            const htmlText = await response.text();
+        
+            // 2. Parse the HTML string into a virtual DOM document
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+        
+            // 3. Select all <p> elements inside <section class="main">
+            // Note: Use 'body > section.main > p' if you strictly need direct children
+            const paragraphs = doc.querySelectorAll('section.main p');
+        
+            if (paragraphs.length === 0) {
+              console.warn('No matching paragraphs found.');
+              return null;
+            }
+        
+            // 4. Pick a random paragraph and return its text
+            const randomIndex = Math.floor(Math.random() * paragraphs.length);
+            return paragraphs[randomIndex].textContent.trim();
+        
+          } catch (error) {
+            console.error('Failed to fetch or parse HTML:', error);
+            return null;
+          }
+        }
+        
+        // Usage example:
+        getRandomParagraph('/quotes.html').then(paragraph => {
+          console.log('Random Paragraph:', paragraph);
+        });
+
+    </script>
   </head>
 
   <body>
