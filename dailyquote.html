@@ -45,7 +45,7 @@
         
         // Usage example:
         getRandomParagraph('quotes.html').then(paragraph => {
-          let paragraphHtml = paragraph.innerHTML.trim();
+          let paragraphHtml = paragraph.outterTML.trim();
           
           console.log('Random Paragraph:', paragraphHtml);
 
